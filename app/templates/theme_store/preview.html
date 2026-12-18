@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ theme.theme_name }} Preview — TWO SOULS{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/theme-store.css') }}">{% endblock %}
+{% block content %}
+<section class="store-preview" style="--preview-primary:{{ theme.configuration.primary }};--preview-secondary:{{ theme.configuration.secondary }};--preview-background:{{ theme.configuration.background }};--preview-text:{{ theme.configuration.text }}">
+  <div class="preview-topbar"><a href="{{ url_for('theme_store.store') }}">← Back</a><strong>{{ theme.theme_name }}</strong><button id="apply-preview" data-slug="{{ theme.theme_slug }}">Apply This Theme</button></div>
+  <div class="preview-device">
+    <nav><strong>TWO SOULS</strong><span>Home</span><span>Memories</span><span>Gallery</span><span>On This Day</span></nav>
+    <main><p>Two Hearts. One Beautiful Journey.</p><h1>Every moment becomes forever.</h1><button>Explore Memories</button><div class="preview-gallery"><article><b>First Date</b></article><article><b>Dreams</b></article><article><b>On This Day</b></article></div></main>
+  </div>
+  <aside class="store-customizer">
+    <h2>Customize</h2>
+    <label>Primary<input type="color" data-setting="primary" value="{{ theme.configuration.primary }}"></label>
+    <label>Secondary<input type="color" data-setting="secondary" value="{{ theme.configuration.secondary }}"></label>
+    <label>Background<input type="color" data-setting="background" value="{{ theme.configuration.background }}"></label>
+    <label>Text<input type="color" data-setting="text" value="{{ theme.configuration.text }}"></label>
+    <label>Font<select data-setting="font"><option {% if theme.configuration.font == 'Cormorant Garamond' %}selected{% endif %}>Cormorant Garamond</option><option {% if theme.configuration.font == 'Montserrat' %}selected{% endif %}>Montserrat</option><option {% if theme.configuration.font == 'Georgia' %}selected{% endif %}>Georgia</option><option {% if theme.configuration.font == 'Arial' %}selected{% endif %}>Arial</option></select></label>
+    <button id="reset-preview" type="button">Reset to Default</button>
+  </aside>
+</section>
+<script src="{{ url_for('static', filename='js/theme-store.js') }}"></script>
+{% endblock %}

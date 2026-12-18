@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Memories — TWO SOULS{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">Your timeline</p><h1>Our Memories</h1></section>
+<section class="toolbar"><form><label>Date <input type="date" name="date" value="{{ request.args.get('date','') }}"></label><button>Filter</button></form><a class="gold-button" href="{{ url_for('memories.create') }}">Add memory</a></section>
+<section class="memory-grid">
+{% for memory in memories %}
+<article class="memory-card">{% if memory.favourite %}<span class="favourite">♥</span>{% endif %}<p>{{ memory.memory_date or 'Undated' }}{% if memory.location %} · {{ memory.location }}{% endif %}</p><h2><a href="{{ url_for('memories.detail', memory_id=memory.id) }}">{{ memory.title }}</a></h2><p>{{ memory.description or '' }}</p><small>{{ memory.privacy|capitalize }}</small></article>
+{% else %}<p class="empty">No memories match yet.</p>{% endfor %}
+</section>
+{% if pagination.pages > 1 %}
+<nav class="pagination" aria-label="Memory pages">
+  {% if pagination.has_prev %}<a href="{{ url_for('memories.index', page=pagination.prev_num, date=request.args.get('date','')) }}">Previous</a>{% endif %}
+  <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+  {% if pagination.has_next %}<a href="{{ url_for('memories.index', page=pagination.next_num, date=request.args.get('date','')) }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Register — TWO SOULS{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="form-card"><p class="eyebrow">Begin your story</p><h1>Create account</h1>
+<form method="post">{{ form.hidden_tag() }}{{ form.name.label }}{{ form.name() }}{{ form.email.label }}{{ form.email() }}{{ form.password.label }}{{ form.password() }}<small>Use at least 12 characters.</small><button class="gold-button" type="submit">Create account</button></form>
+</div></section>
+{% endblock %}

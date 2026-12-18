@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Animation Settings — TWO SOULS{% endblock %}
+{% block content %}
+<section class="form-card wide"><p class="eyebrow">Motion preferences</p><h1>Animation Settings</h1>
+<form method="post">{{ csrf_token()|safe }}
+  <label><input type="checkbox" name="animationsEnabled" value="1" {% if settings.animationsEnabled %}checked{% endif %}> Enable animations</label>
+  <label>Landing style<select name="landingStyle"><option value="cinematic" {% if settings.landingStyle == 'cinematic' %}selected{% endif %}>Cinematic</option><option value="hearts" {% if settings.landingStyle == 'hearts' %}selected{% endif %}>Glowing Hearts</option><option value="minimal" {% if settings.landingStyle == 'minimal' %}selected{% endif %}>Minimal</option></select></label>
+  <label>Loading style<select name="loaderStyle"><option value="heart" {% if settings.loaderStyle == 'heart' %}selected{% endif %}>Heart Pulse</option><option value="logo" {% if settings.loaderStyle == 'logo' %}selected{% endif %}>Two Souls Logo</option><option value="dots" {% if settings.loaderStyle == 'dots' %}selected{% endif %}>Floating Dots</option><option value="circle" {% if settings.loaderStyle == 'circle' %}selected{% endif %}>Circular Gradient</option><option value="cinematic" {% if settings.loaderStyle == 'cinematic' %}selected{% endif %}>Cinematic</option></select></label>
+  <label>Animation speed<select name="animationSpeed"><option value="slow" {% if settings.animationSpeed == 'slow' %}selected{% endif %}>Slow</option><option value="normal" {% if settings.animationSpeed == 'normal' %}selected{% endif %}>Normal</option><option value="fast" {% if settings.animationSpeed == 'fast' %}selected{% endif %}>Fast</option></select></label>
+  <label><input type="checkbox" name="particlesEnabled" value="1" {% if settings.particlesEnabled %}checked{% endif %}> Enable background particles</label>
+  <button class="gold-button" type="submit">Save settings</button>
+</form></section>
+{% endblock %}

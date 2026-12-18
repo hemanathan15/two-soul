@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}On This Day — TWO SOULS{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/on-this-day.css') }}">{% endblock %}
+{% block content %}
+<section class="on-this-day">
+  <header class="otd-header">
+    <p class="eyebrow">On this day</p>
+    <h1>On This Day <span aria-hidden="true">❤️</span></h1>
+    <p>Some moments deserve to be remembered forever.</p>
+    {% if cards %}<div class="memory-count">{{ cards|length }} memory{% if cards|length != 1 %}ies{% endif %} discovered</div>{% endif %}
+  </header>
+  <form class="otd-filters" method="get">
+    <label>Date<input type="date" name="date" value="{{ target.isoformat() }}"></label>
+    <label>Year<select name="year"><option value="">All years</option>{% for card in cards|sort(attribute='date', reverse=true)|map(attribute='date')|map(attribute='year')|unique %}<option value="{{ card }}" {% if year == card %}selected{% endif %}>{{ card }}</option>{% endfor %}</select></label>
+    <label>Category<select name="category"><option value="all" {% if category == 'all' %}selected{% endif %}>All</option>{% for value in ['photo','video','letter','note','memory'] %}<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ value|capitalize }}</option>{% endfor %}</select></label>
+    <button type="submit">Search</button>
+  </form>
+  {% if cards %}
+  <div class="otd-timeline">
+    {% for card in cards %}
+    <article class="otd-card" data-index="{{ loop.index0 }}" data-kind="{{ card.kind }}" data-id="{{ card.id }}" data-category="{{ card.category }}">
+      <div class="timeline-year">{{ card.date.year }}</div>
+      <div class="otd-card-body">
+        {% if card.filename and card.media_type != 'video' %}<img src="{{ url_for('memories.uploaded_file', filename='thumb_' + card.filename) }}" data-full="{{ url_for('memories.uploaded_file', filename=card.filename) }}" loading="lazy" alt="{{ card.title }}">{% elif card.filename and card.media_type == 'video' %}<video preload="metadata" controls src="{{ url_for('memories.uploaded_file', filename=card.filename) }}"></video>{% endif %}
+        <div class="otd-card-copy">
+          <div class="otd-meta"><span>{{ card.category|capitalize }}</span><span>{{ target.year - card.date.year }} year{% if target.year - card.date.year != 1 %}s{% endif %} ago today</span></div>
+          <h2>{{ card.title }}</h2>
+          <time datetime="{{ card.date.isoformat() }}">{{ card.date.strftime('%B %d, %Y') }}</time>
+          <p>{{ card.description }}</p>
+          <div class="otd-actions">
+            {% if card.kind == 'memory' %}
+            <button type="button" class="view-memory" data-id="{{ card.id }}">View Memory</button>
+            <button type="button" class="favourite-memory" data-id="{{ card.id }}" aria-label="Favourite memory">{{ '♥' if card.favourite else '♡' }}</button>
+            <button type="button" class="share-memory" data-id="{{ card.id }}">Share</button>
+            {% else %}<button type="button" class="view-memory" data-kind="{{ card.kind }}" data-description="{{ card.description|e }}">View Memory</button>{% endif %}
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <section class="otd-empty"><div aria-hidden="true">♡</div><h2>No memories from this day yet ❤️</h2><p>Start creating memories today. Maybe next year, this day will become special.</p><a href="{{ url_for('memories.create') }}">Create a memory</a></section>
+  {% endif %}
+</section>
+<dialog id="memory-modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close">×</button><div class="modal-media"></div><div class="modal-copy"><p id="modal-date"></p><h2 id="modal-title"></h2><p id="modal-description"></p></div><div class="modal-nav"><button id="modal-prev">Previous</button><button id="modal-next">Next</button></div></dialog>
+<div id="otd-notice" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/on-this-day.js') }}"></script>
+{% endblock %}

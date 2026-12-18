@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if page else 'Create' }} Page — TWO SOULS{% endblock %}
+{% block content %}
+<section class="form-card wide"><h1>{{ 'Edit' if page else 'Create' }} page</h1><form method="post">{{ form.hidden_tag() }}{{ form.title.label }}{{ form.title() }}{{ form.slug.label }}{{ form.slug() }}{{ form.content.label }}{{ form.content(rows=10) }}{{ form.expires_at.label }}{{ form.expires_at() }}<label>{{ form.published() }} Published</label><button class="gold-button">Save page</button></form></section>
+{% endblock %}

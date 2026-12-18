@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Users — TWO SOULS{% endblock %}
+{% block content %}
+<section class="admin-layout"><aside><strong>Administration</strong><a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.pages') }}">Pages</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.enquiries') }}">Enquiries</a><a href="{{ url_for('admin.upload_media') }}">Media</a></aside><div class="admin-main"><h1>Users</h1>{% for user in users %}<article class="admin-row"><div><strong>{{ user.name }}</strong><br><small>{{ user.email }}</small></div><form method="post" action="{{ url_for('admin.change_role', user_id=user.id) }}">{{ csrf_token()|safe }}<select name="role"><option {{ 'selected' if user.role=='user' }}>user</option><option {{ 'selected' if user.role=='admin' }}>admin</option></select><button>Update</button></form></article>{% endfor %}</div></section>
+{% endblock %}

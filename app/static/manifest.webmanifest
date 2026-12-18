@@ -1,0 +1,18 @@
+{
+  "name": "TWO SOULS",
+  "short_name": "Two Souls",
+  "description": "Two Hearts. One Beautiful Journey.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f1e7",
+  "theme_color": "#641d32",
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

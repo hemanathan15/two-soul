@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ memory.title }} — TWO SOULS{% endblock %}
+{% block content %}
+<section class="memory-detail">
+  {% for media in memory.media %}
+    {% if media.media_type == 'photo' %}<img src="{{ url_for('memories.uploaded_file', filename='thumb_' + media.filename) }}" data-full="{{ url_for('memories.uploaded_file', filename=media.filename) }}" loading="lazy" decoding="async" alt="{{ memory.title }}">
+    {% else %}<video controls src="{{ url_for('memories.uploaded_file', filename=media.filename) }}"></video>{% endif %}
+  {% endfor %}
+  <div><p class="eyebrow">{{ memory.memory_date or 'Undated' }}{% if memory.location %} · {{ memory.location }}{% endif %}</p><h1>{{ memory.title }}</h1><p>{{ memory.description or '' }}</p>
+  {% if memory.owner_id == current_user.id %}<a class="gold-button" href="{{ url_for('memories.edit', memory_id=memory.id) }}">Edit</a><form method="post" action="{{ url_for('memories.delete', memory_id=memory.id) }}">{{ csrf_token() | safe }}<button class="danger-button">Delete</button></form>{% endif %}</div>
+</section>
+{% endblock %}

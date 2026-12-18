@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — TWO SOULS{% endblock %}
+{% block extra_head %}
+{% if theme_config %}
+<style>
+:root{--primary-color:{{ theme_config.primary }};--secondary-color:{{ theme_config.secondary }};--background-color:{{ theme_config.background }};--text-color:{{ theme_config.text }};--accent-color:{{ theme_config.accent }};--button-color:{{ theme_config.button }}}
+body{background:var(--background-color);color:var(--text-color)}{% if theme_config.backgroundImage %}.aurora{background-image:url("{{ url_for('static', filename='uploads/' + theme_config.backgroundImage) }}");background-size:cover}{% endif %}
+.gold-button{background:var(--button-color);border-radius:{{ theme_config.radius }}px}
+</style>
+{% endif %}
+{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">A shared journey</p><h1>{{ page.title }}</h1></section>
+<section class="content-panel">{{ page.content or "No content has been added yet." }}</section>
+<section class="form-card">
+  <h2>Send an enquiry</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.name.label }} {{ form.name() }}
+    {{ form.email.label }} {{ form.email() }}
+    {{ form.message.label }} {{ form.message() }}
+    <button class="gold-button" type="submit">Send enquiry</button>
+  </form>
+</section>
+{% endblock %}

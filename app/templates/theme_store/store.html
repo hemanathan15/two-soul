@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Theme Store — TWO SOULS{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/theme-store.css') }}">{% endblock %}
+{% block content %}
+<section class="theme-store">
+  <header><p class="eyebrow">Make their journey yours</p><h1>Theme Store</h1><p>Choose a complete ready-made identity for every TWO SOULS page.</p></header>
+  <form class="store-tools" method="get">
+    <label>Search<input name="q" value="{{ request.args.get('q','') }}" placeholder="Search themes"></label>
+    <label>Category<select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></label>
+    <button type="submit">Filter</button>
+  </form>
+  <div class="store-grid">
+  {% for theme in themes %}
+    <article class="store-card {% if selected_id == theme.id %}selected{% endif %}" style="--preview-primary:{{ theme.configuration.primary }};--preview-secondary:{{ theme.configuration.secondary }};--preview-background:{{ theme.configuration.background }}">
+      {% if selected_id == theme.id %}<span class="selected-label">Selected</span>{% endif %}
+      <span class="store-badge">{{ 'Premium' if theme.is_premium else 'Free' }}</span>
+      <div class="theme-preview-art"><div class="preview-nav"></div><div class="preview-title"></div><div class="preview-cards"><i></i><i></i><i></i></div></div>
+      <div class="store-card-copy"><small>{{ theme.category }}</small><h2>{{ theme.theme_name }}</h2><p>{{ theme.description }}</p><div><a href="{{ url_for('theme_store.preview', slug=theme.theme_slug) }}">Live Preview</a><button type="button" class="apply-store-theme" data-slug="{{ theme.theme_slug }}">Apply Theme</button></div></div>
+    </article>
+  {% else %}
+    <p class="store-empty">No themes match your search.</p>
+  {% endfor %}
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/theme-store.js') }}"></script>
+{% endblock %}

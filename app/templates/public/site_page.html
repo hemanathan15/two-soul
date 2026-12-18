@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set labels = {'story':'Our Story','memories':'Our Memories','gallery':'Photo Gallery','letters':'Letters','special-days':'Special Days','dream-list':'Dream List','journal':'Personal Journal','contact':'Contact'} %}
+{% block title %}{{ labels[page] }} — TWO SOULS{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">TWO SOULS</p><h1>{{ labels[page] }}</h1></section>
+<section class="content-panel">
+  {% if page == 'story' %}
+    <p>Begin this chapter with the story only the two of you can tell.</p>
+  {% elif page == 'gallery' %}
+    <p>Your uploaded gallery appears here as private memories are added.</p>
+  {% elif page == 'journal' %}
+    <p>Your personal journal is available to authenticated account holders.</p>
+    {% if current_user.is_authenticated %}<a class="gold-button" href="{{ url_for('personal.section', section='journal') }}">Open journal</a>{% endif %}
+  {% elif page == 'contact' %}
+    <p>For questions or enquiries, please contact the site administrator.</p>
+  {% else %}
+    <p>This curated section is ready for your personal content.</p>
+    {% set personal_sections = {'letters':'letters','special-days':'special-days','dream-list':'dream-list','memories':'memories'} %}
+    {% if page in personal_sections %}
+      {% if current_user.is_authenticated %}<a class="gold-button" href="{{ url_for('personal.section', section=personal_sections[page]) if page != 'memories' else url_for('memories.index') }}">Open {{ labels[page] }}</a>{% endif %}
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

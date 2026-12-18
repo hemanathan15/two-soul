@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A celebration of us</p>
+  <h1>Where every moment<br><em>becomes forever.</em></h1>
+  <p class="hero-copy">A private home for the memories, letters and dreams that tell your one-of-a-kind love story.</p>
+  <a class="gold-button" href="{{ url_for('public.site_page', page='memories') }}">Explore Memories <span>→</span></a>
+</section>
+<section class="intro cards">
+  <article><span>01</span><h2>Our Story</h2><p>Every beautiful journey begins with a single moment.</p><a href="{{ url_for('public.site_page', page='story') }}">Read our story →</a></article>
+  <article><span>02</span><h2>Captured Moments</h2><p>A place for the laughter, places and quiet magic worth keeping.</p><a href="{{ url_for('public.site_page', page='gallery') }}">View gallery →</a></article>
+  <article><span>03</span><h2>Written in Love</h2><p>Words for today, tomorrow and all the days that follow.</p><a href="{{ url_for('public.site_page', page='letters') }}">Read letters →</a></article>
+</section>
+{% endblock %}

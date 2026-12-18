@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Shared Memory — TWO SOULS{% endblock %}
+{% block content %}
+<section class="memory-detail">
+{% for media in memory.media %}
+  {% if media.media_type == 'photo' %}<img src="{{ url_for('memories.shared_media', token=request.view_args.token, filename=media.filename) }}" alt="{{ memory.title }}">
+  {% else %}<video controls src="{{ url_for('memories.shared_media', token=request.view_args.token, filename=media.filename) }}"></video>{% endif %}
+{% endfor %}
+<div><p class="eyebrow">{{ memory.memory_date }}</p><h1>{{ memory.title }}</h1><p>{{ memory.description or '' }}</p>{% if memory.media %}<a class="gold-button" href="{{ url_for('memories.download_shared_memory', token=request.view_args.token) }}">Download media</a>{% endif %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Theme Studio — TWO SOULS{% endblock %}
+{% block content %}
+<section class="theme-studio">
+  <aside class="theme-controls">
+    <h1>Theme Studio</h1>
+    <label>Saved theme
+      <select id="saved-theme-select"><option value="">New / custom</option>{% for theme in themes %}<option value="{{ theme.id }}" data-template="{{ theme.template_key }}" data-config="{{ theme.configuration|tojson|forceescape }}">{{ theme.name }}{% if theme.published %} (Published){% endif %}</option>{% endfor %}</select>
+    </label>
+    <label>Template
+      <select id="template-select">
+        {% for key, template in templates.items() %}<option value="{{ key }}">{{ template.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="control-grid">
+      {% for key in ['primary','secondary','background','text','accent','button'] %}
+      <label>{{ key|capitalize }} <input class="theme-color" data-key="{{ key }}" type="color"></label>
+      {% endfor %}
+    </div>
+    <label>Heading font<select class="theme-select" data-key="heading"><option>Cormorant Garamond</option><option>Montserrat</option><option>Georgia</option><option>Arial</option></select></label>
+    <label>Body font<select class="theme-select" data-key="body"><option>Montserrat</option><option>Cormorant Garamond</option><option>Georgia</option><option>Arial</option></select></label>
+    <label>Button style<select class="theme-select" data-key="buttonStyle"><option value="solid">Solid</option><option value="outlined">Outlined</option><option value="pill">Pill</option></select></label>
+    <label>Border radius <input class="theme-range" data-key="radius" type="range" min="0" max="32"></label>
+    <label>Shadow<select class="theme-select" data-key="shadow"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></select></label>
+    <label>Header style<select class="theme-select" data-key="headerStyle"><option value="standard">Standard</option><option value="transparent">Transparent</option><option value="minimal">Minimal</option></select></label>
+    <label>Footer style<select class="theme-select" data-key="footerStyle"><option value="standard">Standard</option><option value="minimal">Minimal</option><option value="luxury">Luxury</option></select></label>
+    <label><input id="animations" type="checkbox"> Animations</label>
+    <label>Background image<input id="theme-background" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  </aside>
+  <div class="theme-workspace">
+    <div class="preview-toolbar">
+      <div class="device-buttons" role="group" aria-label="Preview size">
+        <button type="button" data-device="desktop">Desktop</button><button type="button" data-device="tablet">Tablet</button><button type="button" data-device="mobile">Mobile</button>
+      </div>
+      <div class="theme-actions">
+        <button type="button" id="cancel-theme">Cancel</button><button type="button" id="save-theme">Save Draft</button><button type="button" id="publish-theme">Publish Theme</button>
+      </div>
+    </div>
+    <div class="preview-frame desktop" id="preview-frame">
+      <div id="theme-preview">
+        <header><strong>TWO SOULS</strong><nav><span>Home</span><span>Story</span><span>Memories</span></nav></header>
+        <main><p class="preview-eyebrow">A celebration of us</p><h2>Every moment becomes forever.</h2><p>A beautiful preview of your customer experience.</p><button>Explore Memories</button></main>
+      </div>
+    </div>
+    <div class="assignment-panel">
+      <h2>Customer assignments</h2>
+      <label>Customer page<select id="assignment-page">{% for page in pages %}<option value="{{ page.id }}">{{ page.title }}</option>{% endfor %}</select></label>
+      <label>Published theme<select id="assignment-theme">{% for theme in themes if theme.published %}<option value="{{ theme.id }}">{{ theme.name }}</option>{% endfor %}</select></label>
+      <button type="button" id="assign-theme">Assign Theme</button>
+    </div>
+  </div>
+</section>
+<script id="template-data" type="application/json">{{ templates|tojson }}</script>
+<script src="{{ url_for('static', filename='js/theme-studio.js') }}"></script>
+{% endblock %}

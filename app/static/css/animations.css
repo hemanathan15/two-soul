@@ -1,0 +1,61 @@
+:root{--motion-speed:1}
+.landing-intro{position:fixed;inset:0;z-index:9998;background:var(--store-background,#141214);color:var(--store-primary,#641d32);display:grid;place-items:center;opacity:1;transition:opacity .8s ease,transform .8s ease}.landing-intro.done{opacity:0;pointer-events:none;transform:scale(1.03)}.intro-logo{text-align:center;position:relative;z-index:2;padding:20px}.intro-logo h1{font:64px "Cormorant Garamond";margin:18px 0}.intro-logo p{max-width:560px;color:var(--store-text,#fff);line-height:1.6}.intro-hearts{display:flex;justify-content:center;gap:90px;font-size:42px}.intro-hearts span{color:var(--store-secondary,#c7a66a);text-shadow:0 0 24px currentColor;animation:heartMeet calc(2.2s / var(--motion-speed)) ease-in-out forwards}.intro-hearts span:last-child{animation-name:heartMeetRight}.intro-particles{position:absolute;inset:0;overflow:hidden}.intro-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--store-secondary,#c7a66a);opacity:.5;animation:particleFloat calc(7s / var(--motion-speed)) linear infinite}
+.global-loader{position:fixed;inset:0;z-index:9997;background:color-mix(in srgb,var(--store-background,#fff) 88%,transparent);display:none;place-items:center;align-content:center;color:var(--store-text,#141214);backdrop-filter:blur(8px)}.global-loader.visible{display:grid}.global-loader p{margin-top:18px}.loader-art{width:64px;height:64px;position:relative}.loader-art span{position:absolute;inset:20px 8px;transform:rotate(45deg);background:var(--store-primary,#641d32);animation:heartPulse calc(1.1s / var(--motion-speed)) ease-in-out infinite}.loader-art span:before,.loader-art span:after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:inherit}.loader-art span:before{top:-50%}.loader-art span:after{left:-50%}.loader-art span:last-child{opacity:.45;transform:rotate(45deg) scale(.75);animation-delay:.18s}.global-loader[data-style="dots"] .loader-art{display:flex;align-items:center;justify-content:center;gap:8px}.global-loader[data-style="dots"] .loader-art span{position:static;width:8px;height:8px;border-radius:50%;transform:none;animation:floatingDot calc(.8s / var(--motion-speed)) ease-in-out infinite alternate}.global-loader[data-style="dots"] .loader-art span:before,.global-loader[data-style="dots"] .loader-art span:after{display:none}.global-loader[data-style="circle"] .loader-art{border:5px solid color-mix(in srgb,var(--store-primary,#641d32) 25%,transparent);border-top-color:var(--store-secondary,#c7a66a);border-radius:50%;animation:spin calc(.9s / var(--motion-speed)) linear infinite}.global-loader[data-style="circle"] .loader-art span{display:none}.global-loader[data-style="logo"] .loader-art:before{content:"TWO SOULS";display:grid;place-items:center;width:64px;height:64px;font:12px "Cormorant Garamond";letter-spacing:1px;animation:heartPulse calc(1.1s / var(--motion-speed)) ease-in-out infinite}.global-loader[data-style="logo"] .loader-art span{display:none}.global-loader[data-style="cinematic"] .loader-art{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--store-secondary,#c7a66a),transparent);animation:cinematicLoader calc(1.2s / var(--motion-speed)) ease-in-out infinite}.global-loader[data-style="cinematic"] .loader-art span{display:none}
+.skeleton-card{min-height:220px;border-radius:18px;background:linear-gradient(90deg,#eee 25%,#f8f8f8 50%,#eee 75%);background-size:200% 100%;animation:skeleton calc(1.2s / var(--motion-speed)) linear infinite}.js-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.js-reveal.visible{opacity:1;transform:none}
+@keyframes heartMeet{from{transform:translateX(-65px) scale(.7)}to{transform:translateX(32px) scale(1)}}@keyframes heartMeetRight{from{transform:translateX(65px) scale(.7)}to{transform:translateX(-32px) scale(1)}}@keyframes particleFloat{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}@keyframes heartPulse{50%{transform:rotate(45deg) scale(.72)}}@keyframes floatingDot{to{transform:translateY(-18px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes cinematicLoader{50%{transform:scaleX(.25);opacity:.4}}@keyframes skeleton{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.landing-intro,.global-loader,.js-reveal{transition:none}.landing-intro.done{display:none}.intro-hearts span,.global-loader *,.skeleton-card{animation:none!important}}
+@media(max-width:600px){.intro-logo h1{font-size:48px}.intro-hearts{gap:55px}.intro-logo p{font-size:14px}}
+
+/* Login surfaces: warm ivory is used only for contrast, not as a beige backdrop. */
+.auth-wrap.user-login,
+.auth-wrap.admin-login {
+  min-height:calc(100vh - 92px);
+  justify-content:center;
+  padding:64px 20px;
+  background:
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--store-secondary, #c7a66a) 28%, transparent), transparent 34%),
+    linear-gradient(135deg, #171315 0%, #351822 58%, #641d32 100%);
+  position:relative;
+  overflow:hidden;
+}
+.auth-wrap.user-login:before,
+.auth-wrap.admin-login:before {
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  border:1px solid rgba(230,203,145,.22);
+  border-radius:50%;
+  right:-120px;
+  bottom:-150px;
+  box-shadow:0 0 90px rgba(230,203,145,.12);
+}
+.login-card {
+  position:relative;
+  z-index:1;
+  width:min(470px,100%);
+  margin:0;
+  padding:44px;
+  background:rgba(255,252,247,.96);
+  border:1px solid rgba(230,203,145,.55);
+  border-radius:18px;
+  box-shadow:0 28px 80px rgba(0,0,0,.34);
+}
+.login-card h1 { color:#641d32; font-family:"Cormorant Garamond",serif; font-size:52px; }
+.login-card .eyebrow { color:#9b7841; }
+.login-card input:not([type=checkbox]) {
+  min-height:48px;
+  border:1px solid #d9cfc7;
+  border-radius:8px;
+  background:#fff;
+  color:#24191c;
+}
+.login-card input:focus { outline:2px solid rgba(100,29,50,.22); border-color:#641d32; }
+.login-card .gold-button { width:100%; justify-content:center; border-radius:8px; background:#641d32; border-color:#b99557; margin-top:28px; }
+.login-card a { color:#641d32; font-weight:600; }
+.admin-login.login-card { display:block; }
+@media(max-width:600px){
+  .auth-wrap.user-login,.auth-wrap.admin-login { min-height:calc(100vh - 75px); padding:36px 16px; align-items:flex-start; }
+  .login-card { padding:30px 22px; }
+  .login-card h1 { font-size:42px; }
+}

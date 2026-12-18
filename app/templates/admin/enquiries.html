@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Enquiries — TWO SOULS{% endblock %}
+{% block content %}
+<section class="admin-layout"><aside><strong>Administration</strong><a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.pages') }}">Pages</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.enquiries') }}">Enquiries</a><a href="{{ url_for('admin.upload_media') }}">Media</a></aside><div class="admin-main"><h1>Customer enquiries</h1>{% for enquiry in enquiries %}<article class="admin-row"><div><strong>{{ enquiry.name }}</strong> · {{ enquiry.email }}<p>{{ enquiry.message }}</p><small>{{ enquiry.created_at }}</small></div></article>{% else %}<p class="empty">No enquiries yet.</p>{% endfor %}</div></section>
+{% endblock %}

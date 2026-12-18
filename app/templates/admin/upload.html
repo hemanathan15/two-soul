@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Media — TWO SOULS{% endblock %}
+{% block content %}
+<section class="admin-layout"><aside><strong>Administration</strong><a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.pages') }}">Pages</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.enquiries') }}">Enquiries</a><a href="{{ url_for('admin.upload_media') }}">Media</a></aside><div class="admin-main"><h1>Upload media</h1><div class="upload-status" role="status" aria-live="polite">Uploading media…</div><form class="form-card upload-form" method="post" enctype="multipart/form-data">{{ csrf_token()|safe }}<input type="file" name="file" accept="image/*,video/*" capture="environment" required><button class="gold-button" type="submit">Upload</button></form></div></section>
+{% endblock %}

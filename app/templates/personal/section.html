@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — TWO SOULS{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">Just for you</p><h1>{{ title }}</h1></section>
+<section class="form-card wide">
+  <h2>Add {{ title|lower }}</h2>
+  <form method="post">{{ csrf_token()|safe }}
+    <label>Title<input name="title" maxlength="180" required></label>
+    {% if section in ['letters','journal'] %}<label>{{ 'Letter' if section == 'letters' else 'Entry' }}<textarea name="body" rows="8" required></textarea></label>{% endif %}
+    {% if section == 'special-days' %}<label>Date<input type="date" name="day" required></label><label>Notes<textarea name="notes" rows="4"></textarea></label>{% endif %}
+    {% if section == 'dream-list' %}<label>Details<textarea name="details" rows="5"></textarea></label>{% endif %}
+    <button class="gold-button">Save</button>
+  </form>
+</section>
+<section class="memory-grid">
+{% for item in items %}
+  <article class="memory-card">
+    <h2>{{ item.title }}</h2>
+    {% if section == 'letters' or section == 'journal' %}<p>{{ item.body }}</p>{% endif %}
+    {% if section == 'special-days' %}<p>{{ item.day }} · {{ item.notes or '' }}</p>{% endif %}
+    {% if section == 'dream-list' %}<p>{{ item.details or '' }}</p>{% endif %}
+    <form method="post" action="{{ url_for('personal.delete', section=section, item_id=item.id) }}">{{ csrf_token()|safe }}<button class="danger-button">Delete</button></form>
+  </article>
+{% else %}<p class="empty">Nothing here yet.</p>{% endfor %}
+</section>
+{% endblock %}

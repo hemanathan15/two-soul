@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — TWO SOULS{% endblock %}
+{% block content %}
+<section class="admin-layout"><aside><strong>Administration</strong><a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.pages') }}">Pages</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.enquiries') }}">Enquiries</a><a href="{{ url_for('admin.upload_media') }}">Media</a><a href="{{ url_for('theme_store.admin_store') }}">Theme Store</a></aside><div class="admin-main"><p class="eyebrow">Administration</p><h1>Dashboard</h1><div class="stats">{% for name,value in stats.items() %}<article><span>{{ value }}</span><small>{{ name|capitalize }}</small></article>{% endfor %}</div></div></section>
+{% endblock %}

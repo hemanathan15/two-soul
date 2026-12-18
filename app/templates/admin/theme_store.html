@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Theme Store Management — TWO SOULS{% endblock %}
+{% block content %}
+<section class="admin-layout">
+  <aside><strong>Administration</strong><a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.pages') }}">Pages</a><a href="{{ url_for('theme_store.admin_store') }}">Theme Store</a></aside>
+  <div class="admin-main"><h1>Theme Store Management</h1>
+  <form class="form-card" method="post" action="{{ url_for('theme_store.admin_save') }}" enctype="multipart/form-data">{{ csrf_token()|safe }}
+    <input type="hidden" name="id" value="{{ editing.id if editing else '' }}">
+    <label>Theme name<input name="theme_name" value="{{ editing.theme_name if editing else '' }}" required></label><label>Description<textarea name="description" required>{{ editing.description if editing else '' }}</textarea></label><label>Category<input name="category" value="{{ editing.category if editing else 'Romance' }}"></label><label>Preview image<input type="file" name="preview" accept="image/jpeg,image/png,image/webp,image/svg+xml"></label>
+    <label><input type="checkbox" name="is_premium" value="1" {% if editing and editing.is_premium %}checked{% endif %}> Premium</label><label><input type="checkbox" name="is_active" value="1" {% if not editing or editing.is_active %}checked{% endif %}> Active</label><button class="gold-button" type="submit">Save theme</button>
+  </form>
+  {% for theme in themes %}<article class="admin-row"><div><strong>{{ theme.theme_name }}</strong><br><small>{{ theme.category }} · {{ 'Premium' if theme.is_premium else 'Free' }} · {{ 'Active' if theme.is_active else 'Inactive' }}</small></div><div class="actions"><a href="{{ url_for('theme_store.admin_store', edit=theme.id) }}">Edit</a><form method="post" action="{{ url_for('theme_store.admin_toggle', theme_id=theme.id) }}">{{ csrf_token()|safe }}<button type="submit">{{ 'Deactivate' if theme.is_active else 'Activate' }}</button></form><form method="post" action="{{ url_for('theme_store.admin_delete', theme_id=theme.id) }}">{{ csrf_token()|safe }}<button type="submit">Delete</button></form></div></article>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Published Memories — TWO SOULS{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow">Shared with the world</p><h1>Published Memories</h1></section>
+<section class="memory-grid">{% for memory in memories %}<article class="memory-card"><h2>{{ memory.title }}</h2><p>{{ memory.description or '' }}</p></article>{% else %}<p class="empty">No public memories yet.</p>{% endfor %}</section>
+{% if pagination.pages > 1 %}<nav class="pagination"><a {% if pagination.has_prev %}href="{{ url_for('public.published_memories', page=pagination.prev_num) }}"{% endif %}>Previous</a><span>Page {{ pagination.page }} of {{ pagination.pages }}</span><a {% if pagination.has_next %}href="{{ url_for('public.published_memories', page=pagination.next_num) }}"{% endif %}>Next</a></nav>{% endif %}
+{% endblock %}
