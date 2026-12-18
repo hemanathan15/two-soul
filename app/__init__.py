@@ -13,9 +13,18 @@ from .models import User
 def create_app(test_config=None):
     load_dotenv()
     app = Flask(__name__)
+    database_url = os.getenv("DATABASE_URL", "sqlite:///two_souls.db")
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    if database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
+    environment = os.getenv("FLASK_ENV", "development")
+    secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
+    if environment == "production" and (not secret_key or secret_key == "dev-only-change-me"):
+        raise RuntimeError("SECRET_KEY must be set in production.")
     app.config.update(
-        SECRET_KEY=os.getenv("SECRET_KEY", "dev-only-change-me"),
-        SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL", "sqlite:///two_souls.db"),
+        SECRET_KEY=secret_key,
+        SQLALCHEMY_DATABASE_URI=database_url,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         MAX_CONTENT_LENGTH=int(os.getenv("MAX_CONTENT_LENGTH", 104857600)),
         UPLOAD_FOLDER=os.path.join(app.root_path, "static", "uploads"),
@@ -25,7 +34,7 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
-    if os.getenv("FLASK_ENV") == "production":
+    if environment == "production":
         app.config.update(SESSION_COOKIE_SECURE=True)
 
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)

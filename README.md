@@ -76,3 +76,13 @@ The database user needs CREATE privileges for migrations. Apply migrations after
 - Apply `python -m flask db upgrade` to create StoreTheme and UserTheme tables.
 - Animation preferences are available at `/animation-settings`. They are stored in the authenticated user's Theme Store custom settings.
 - Landing and global loading components are in `app/static/css/animations.css`, `app/static/js/animations.js`, and `app/templates/base.html`.
+
+## Render deployment
+1. Push `Procfile`, `render.yaml`, `requirements.txt`, migrations and application code to GitHub.
+2. In Render, create a Blueprint from the repository, or create a PostgreSQL database and Web Service manually.
+3. Set `FLASK_ENV=production` and a long random `SECRET_KEY`.
+4. Set `DATABASE_URL` to the Render PostgreSQL connection string.
+5. Use build command `pip install -r requirements.txt && python -m flask db upgrade`.
+6. Use start command `gunicorn app:app`.
+
+Render's filesystem is ephemeral. Configure persistent storage or external object storage for production uploads.
